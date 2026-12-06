@@ -1,0 +1,120 @@
+---
+---
+
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+a {
+  color: #FF6666;
+  text-decoration: none;
+  border-bottom: 0px !important;
+}
+
+#toc li a:hover, #toc li a.active, #toc li a:focus {
+  color: #FF6666 !important;
+  border-left-color: #FF6666 !important;
+}
+
+.post-tail-wrapper .post-meta a:not(:hover), .post-content a:not(.img-link) {
+  border-bottom: none;
+}
+
+.post-navigation .btn {
+  color: #FF6666 !important;
+}
+
+#sidebar #avatar {
+  position: relative;
+}
+
+#sidebar #avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+  transform: rotate(0deg);
+  transition: transform 2s ease-in-out;
+}
+
+#sidebar #avatar::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url('{{ "/assets/img/animated-logo/dna.png" | relative_url }}') center / 100% 100% no-repeat;
+  content: "";
+  pointer-events: none;
+  transform: rotate(0deg);
+  transform-origin: center;
+  transition: transform 2s ease-in-out;
+}
+
+#sidebar #avatar:hover img {
+  transform: rotate(1080deg);
+}
+
+#sidebar #avatar:hover::after {
+  transform: rotate(360deg);
+}
+
+blockquote {
+  font-size: 1.2rem; /* Adjust size as needed (e.g., 1.5rem or 24px) */
+  line-height: 1.0;
+  font-weight: 500;
+  border-left: 6px solid #3498db;
+  padding: 1em 1.5em;
+  margin: 1.5em 0;
+  font-style: italic;
+  color: #DDD;
+}
+
+.about-intro {
+  display: flow-root;
+}
+
+.about-portrait {
+  width: 220px;
+  height: 220px;
+  float: left;
+  margin: 0 1.5rem 1rem 0;
+  background-position: center 40%;
+  background-repeat: no-repeat;
+  background-size: 270% auto;
+  border: 4px solid #888;
+  border-radius: 50%;
+}
+
+.about-copy p:first-child {
+  margin-top: 0;
+}
+
+.about-resume {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.about-resume-button {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background-color: #ff6666;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.about-resume-button:hover {
+  background-color: #e65353;
+  color: #fff !important;
+  text-decoration: none;
+}
+
+@media (max-width: 576px) {
+  .about-portrait {
+    float: none;
+    margin: 0 auto 1.5rem;
+  }
+}
